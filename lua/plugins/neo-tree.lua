@@ -32,6 +32,15 @@ return {
   end,
   config = function()
     require("neo-tree").setup({
+      window = {
+        mappings = {
+          -- neo-tree はデフォルトで <space> を toggle_node(開閉)に割り当てる。
+          -- leader が Space のため、ツリー内で <leader>fg 等が発火しなくなる。
+          -- "none" で無効化し、Space を leader として通す。
+          -- 開閉は <CR>(Enter) で行える。
+          ["<space>"] = "none",
+        },
+      },
       filesystem = {
         follow_current_file = { enabled = true }, -- 今開いているファイルにツリーを追従
         use_libuv_file_watcher = true,            -- ファイル変更を自動検知して更新
